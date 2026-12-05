@@ -52,6 +52,11 @@ NAME_FIX = {
     "domestic-shipping": "شركة شحن داخلي داخل السلطنة",
 }
 
+# Leaf slug cannot equal the parent family slug.
+LEAF_SLUG_FIX = {
+    "general-maintenance": "general-maintenance-work",
+}
+
 CITY_COVERAGE = {
     "muscat": "روي ومطرح والقرم والخوير وبوشر والسيب والعامرات",
     "salalah": "الحافة وعوقد والدهاريز وطاقة ومرباط",
@@ -90,6 +95,7 @@ def load_catalog() -> list[dict]:
         out.append(
             {
                 "svc": svc,
+                "leaf_slug": LEAF_SLUG_FIX.get(svc, svc),
                 "name_ar": name_ar,
                 "leaf": leaf,
                 "family": fam,

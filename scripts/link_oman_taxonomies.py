@@ -144,7 +144,7 @@ def ensure_terms(wp: WP) -> dict:
 
     jobs = []
     for row in catalog:
-        jobs.append(("leaf", row["svc"], row["leaf"], row["leaf_desc"], row["family"]))
+        jobs.append(("leaf", row["leaf_slug"], row["leaf"], row["leaf_desc"], row["family"]))
     for fam_slug, fam_name, _desc in PARENTS:
         for city_slug, city_ar in CITIES.items():
             jobs.append(
@@ -190,6 +190,7 @@ def terms_for_post(slug: str, ids: dict) -> dict | None:
     if not row:
         return None
     fam = row["family"]
+    leaf_slug = row["leaf_slug"]
     cslug = combo_slug(fam, city)
     return {
         "service": service,
@@ -198,12 +199,12 @@ def terms_for_post(slug: str, ids: dict) -> dict | None:
         "cities": [ids["cities"][city]],
         "service_categories": [
             ids["svc_parents"][fam],
-            ids["svc_leaves"][service],
+            ids["svc_leaves"][leaf_slug],
             ids["svc_combos"][cslug],
         ],
         "categories": [
             ids["cat_parents"][fam],
-            ids["cat_leaves"][service],
+            ids["cat_leaves"][leaf_slug],
             ids["cat_combos"][cslug],
         ],
     }
